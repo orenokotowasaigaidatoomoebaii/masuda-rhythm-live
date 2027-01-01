@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'site.zip'
+      - 'update.zip'
       - 'gate.js'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
@@ -40,6 +41,11 @@ jobs:
             INNER="$(find _site -mindepth 1 -maxdepth 1 -type d)"
             cp -a "$INNER"/. _site/
             rm -rf "$INNER"
+          fi
+          # Overlay cumulative update.zip (new songs etc.) if present.
+          if [ -f update.zip ]; then
+            unzip -tq update.zip
+            unzip -q -o update.zip -d _site
           fi
           test -f _site/index.html
 
